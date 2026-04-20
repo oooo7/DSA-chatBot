@@ -1,0 +1,368 @@
+=== ARRAYS ===
+Definition: An array is a linear data structure that stores elements of the same type in contiguous memory locations. Each element is accessed by an index starting from 0.
+
+Time Complexities:
+- Access: O(1)
+- Search (unsorted): O(n)
+- Search (sorted, binary): O(log n)
+- Insertion (end): O(1) amortized
+- Insertion (middle): O(n)
+- Deletion (middle): O(n)
+
+Space Complexity: O(n)
+
+Key Concepts:
+- Static arrays have fixed size; dynamic arrays (like Python lists) resize automatically.
+- Two-pointer technique: Use two pointers (left, right) to solve problems in O(n) instead of O(n^2). Example: finding pair with target sum.
+- Sliding window: Maintain a window of elements to solve subarray problems. Example: maximum sum subarray of size k.
+- Prefix sum: Precompute cumulative sums to answer range queries in O(1).
+- Kadane's algorithm: Find maximum subarray sum in O(n). Keep track of current max and global max.
+
+Common Problems: Two Sum, Maximum Subarray, Rotate Array, Merge Intervals, Product of Array Except Self, Trapping Rain Water.
+
+=== STRINGS ===
+Definition: A string is a sequence of characters. In most languages strings are immutable.
+
+Time Complexities:
+- Access character: O(1)
+- Substring: O(n)
+- Concatenation: O(n)
+- Pattern matching (naive): O(n*m)
+- Pattern matching (KMP): O(n+m)
+
+Key Concepts:
+- Anagram check: Sort both strings O(n log n) or use frequency map O(n).
+- Palindrome check: Two pointers from both ends, compare characters.
+- KMP Algorithm: Precompute LPS (Longest Proper Prefix Suffix) array to skip redundant comparisons during pattern matching.
+- Rabin-Karp: Uses hashing for pattern matching O(n+m) average.
+- Sliding window on strings: Find smallest window containing all characters.
+
+Common Problems: Reverse String, Valid Anagram, Longest Palindromic Substring, String Compression, Minimum Window Substring.
+
+=== LINKED LISTS ===
+Definition: A linked list is a linear data structure where each element (node) contains data and a pointer to the next node. Unlike arrays, nodes are not stored in contiguous memory.
+
+Types: Singly linked list, Doubly linked list, Circular linked list.
+
+Time Complexities:
+- Access: O(n)
+- Search: O(n)
+- Insertion (head): O(1)
+- Insertion (tail, with tail pointer): O(1)
+- Deletion (given node): O(1)
+- Deletion (by value): O(n)
+
+Key Concepts:
+- Fast and slow pointer (Floyd's cycle): Use two pointers at different speeds. Slow moves 1 step, fast moves 2 steps. Used to detect cycles, find middle, find nth from end.
+- Reversing a linked list: Iteratively change next pointers. Keep prev, current, next pointers.
+- Dummy node: Add a dummy head node to simplify edge cases in insertion/deletion.
+- Merge two sorted lists: Compare heads and recursively or iteratively merge.
+
+Common Problems: Reverse Linked List, Detect Cycle, Find Middle, Merge Two Sorted Lists, Remove Nth Node From End, LRU Cache.
+
+=== STACKS ===
+Definition: A stack is a linear data structure following LIFO (Last In First Out) principle.
+
+Time Complexities: Push O(1), Pop O(1), Peek O(1), Search O(n).
+
+Key Concepts:
+- Monotonic stack: Stack that maintains elements in increasing or decreasing order. Used for next greater/smaller element problems.
+- Call stack: Recursion uses the system call stack. Each function call adds a frame.
+- Expression evaluation: Stacks are used to evaluate arithmetic expressions and convert between infix/postfix.
+
+Common Problems: Valid Parentheses, Min Stack, Daily Temperatures, Largest Rectangle in Histogram.
+
+=== QUEUES ===
+Definition: A queue is a linear data structure following FIFO (First In First Out) principle.
+
+Types: Simple queue, Circular queue, Deque (double-ended queue), Priority queue.
+
+Time Complexities: Enqueue O(1), Dequeue O(1), Peek O(1).
+
+Key Concepts:
+- BFS uses a queue to explore nodes level by level.
+- Deque allows insertion and deletion from both ends.
+- Sliding window maximum: Use deque to maintain window maximum in O(n).
+
+=== TREES ===
+Definition: A tree is a hierarchical data structure with a root node and subtrees of children. Each node has at most one parent.
+
+Key Terms: Root, Parent, Child, Leaf, Height, Depth, Level, Subtree.
+
+Types: Binary tree, Binary Search Tree (BST), AVL tree, Red-Black tree, N-ary tree, Trie, Segment tree.
+
+Binary Tree Traversals:
+- Inorder (Left, Root, Right): Gives sorted order for BST. O(n)
+- Preorder (Root, Left, Right): Used to copy/serialize trees. O(n)
+- Postorder (Left, Right, Root): Used to delete trees. O(n)
+- Level order (BFS): Use a queue, process level by level. O(n)
+
+Binary Search Tree (BST):
+- Left child < parent < right child.
+- Search: O(log n) average, O(n) worst (skewed).
+- Insert: O(log n) average.
+- Delete: O(log n) average. Three cases: leaf, one child, two children.
+- Inorder traversal of BST gives sorted array.
+
+AVL Tree:
+- Self-balancing BST. Balance factor = height(left) - height(right). Must be -1, 0, or 1.
+- Rotations: Left rotation, Right rotation, Left-Right, Right-Left.
+- All operations O(log n) guaranteed.
+
+Trie (Prefix Tree):
+- Used for string prefix operations.
+- Insert, Search, StartsWith all O(L) where L = word length.
+- Each node has up to 26 children (for lowercase English).
+
+Segment Tree:
+- Used for range queries (sum, min, max) with updates.
+- Build: O(n), Query: O(log n), Update: O(log n).
+
+Common Tree Problems: Maximum Depth, Validate BST, Lowest Common Ancestor, Path Sum, Serialize/Deserialize, Diameter of Binary Tree.
+
+=== HEAPS ===
+Definition: A heap is a complete binary tree satisfying the heap property. Max-heap: parent >= children. Min-heap: parent <= children.
+
+Implementation: Usually implemented with an array. For node at index i: left child = 2i+1, right child = 2i+2, parent = (i-1)//2.
+
+Time Complexities:
+- Insert (heapify up): O(log n)
+- Delete max/min: O(log n)
+- Get max/min: O(1)
+- Build heap from array: O(n)
+- Heap sort: O(n log n)
+
+Key Concepts:
+- Priority Queue: Abstract data type implemented using a heap.
+- Heapify: Process of creating a heap from an array. Bottom-up heapify is O(n).
+- Top-K problems: Use a min-heap of size k to find k largest elements.
+- Kth largest: Maintain a min-heap of size k. The root is the kth largest.
+- Merge K sorted lists: Use min-heap with (value, list_index).
+
+Common Problems: Kth Largest Element, Top K Frequent Elements, Merge K Sorted Lists, Find Median from Data Stream.
+
+=== GRAPHS ===
+Definition: A graph G = (V, E) consists of vertices V and edges E. Edges can be directed or undirected, weighted or unweighted.
+
+Representations:
+- Adjacency Matrix: O(V^2) space. O(1) edge lookup. Best for dense graphs.
+- Adjacency List: O(V+E) space. Best for sparse graphs.
+- Edge List: List of all edges. Used in some algorithms like Kruskal's.
+
+Graph Traversals:
+- BFS (Breadth-First Search): Use queue. Explores level by level. O(V+E). Used for shortest path in unweighted graphs.
+- DFS (Depth-First Search): Use stack/recursion. Goes deep before backtracking. O(V+E). Used for cycle detection, topological sort, connected components.
+
+Key Algorithms:
+- Dijkstra's: Shortest path in weighted graph with non-negative weights. O((V+E) log V) with min-heap.
+- Bellman-Ford: Shortest path with negative weights. Detects negative cycles. O(V*E).
+- Floyd-Warshall: All-pairs shortest path. O(V^3).
+- Prim's: Minimum spanning tree. Greedy, grows MST one edge at a time. O(E log V).
+- Kruskal's: Minimum spanning tree. Sort edges, use Union-Find. O(E log E).
+- Topological Sort: Linear ordering of vertices in DAG. Use DFS or Kahn's (BFS) algorithm.
+- Union-Find (Disjoint Set Union): Tracks connected components. Path compression + union by rank gives near O(1) per operation.
+
+Key Concepts:
+- Connected components: Groups of mutually reachable vertices.
+- Cycle detection: DFS with visited and recursion stack (directed). DFS with parent tracking (undirected).
+- Bipartite graph: Can be colored with 2 colors. No odd-length cycles. Check with BFS/DFS.
+
+Common Problems: Number of Islands, Course Schedule, Clone Graph, Pacific Atlantic Water Flow, Word Ladder.
+
+=== SORTING ALGORITHMS ===
+
+Bubble Sort:
+- Repeatedly swap adjacent elements if out of order.
+- Time: O(n^2) average and worst. O(n) best (already sorted).
+- Space: O(1). Stable. Not used in practice.
+
+Selection Sort:
+- Find minimum element, place it at start, repeat.
+- Time: O(n^2) all cases. Space: O(1). Not stable.
+
+Insertion Sort:
+- Build sorted portion one element at a time.
+- Time: O(n^2) average/worst. O(n) best. Space: O(1). Stable.
+- Best for nearly sorted arrays or small arrays.
+
+Merge Sort:
+- Divide array in half, sort each half, merge.
+- Time: O(n log n) all cases. Space: O(n). Stable.
+- Preferred when stability is needed.
+
+Quick Sort:
+- Pick pivot, partition array (smaller left, larger right), recurse.
+- Time: O(n log n) average. O(n^2) worst (bad pivot). Space: O(log n).
+- In practice fastest due to cache efficiency. Not stable.
+- Lomuto partition: Pivot at end. Hoare partition: More efficient.
+
+Heap Sort:
+- Build max-heap, repeatedly extract max.
+- Time: O(n log n) all cases. Space: O(1). Not stable.
+
+Counting Sort:
+- Count frequency of each element.
+- Time: O(n+k) where k is range. Space: O(k). Stable. Only for integers.
+
+Radix Sort:
+- Sort digit by digit from least to most significant.
+- Time: O(d*(n+k)) where d is digits, k is base. Space: O(n+k).
+
+Bucket Sort:
+- Distribute into buckets, sort each bucket.
+- Time: O(n+k) average. Used for uniformly distributed floats.
+
+=== SEARCHING ALGORITHMS ===
+
+Linear Search:
+- Check each element one by one.
+- Time: O(n). Space: O(1). Works on unsorted data.
+
+Binary Search:
+- Repeatedly halve search space on sorted array.
+- Time: O(log n). Space: O(1) iterative, O(log n) recursive.
+- Template: left=0, right=n-1, mid=(left+right)//2. Adjust boundaries based on comparison.
+- Variants: First/last occurrence, search in rotated array, search answer space (min/max problems).
+
+Binary Search on Answer:
+- When answer lies in a range and you can check feasibility in O(n), use binary search on the answer space.
+- Example: Minimum days to make m bouquets, Koko eating bananas.
+
+Ternary Search:
+- Find maximum/minimum of a unimodal function.
+- Time: O(log n). Divides into three parts.
+
+=== RECURSION ===
+Definition: A function that calls itself to solve smaller subproblems. Must have a base case to stop.
+
+Key Concepts:
+- Base case: Condition that stops recursion. Without it, infinite loop.
+- Recursive case: Function calls itself with smaller/simpler input.
+- Call stack: Each recursive call adds a frame. Deep recursion can cause stack overflow.
+- Tail recursion: Recursive call is the last operation. Can be optimized by compiler.
+
+Recurrence Relations:
+- T(n) = T(n-1) + O(1) → O(n). Example: factorial.
+- T(n) = T(n-1) + O(n) → O(n^2). Example: selection sort.
+- T(n) = 2T(n/2) + O(n) → O(n log n). Example: merge sort.
+- T(n) = 2T(n-1) + O(1) → O(2^n). Example: Tower of Hanoi.
+
+Master Theorem: Solves recurrences of form T(n) = aT(n/b) + O(n^d).
+- If d > log_b(a): O(n^d)
+- If d = log_b(a): O(n^d log n)
+- If d < log_b(a): O(n^log_b(a))
+
+Common Problems: Fibonacci, Factorial, Tower of Hanoi, Permutations, Subsets.
+
+=== DYNAMIC PROGRAMMING ===
+Definition: Optimization technique that solves problems by breaking into overlapping subproblems and storing results to avoid recomputation.
+
+Two approaches:
+- Top-down (Memoization): Recursive + cache results. Easy to implement.
+- Bottom-up (Tabulation): Fill DP table iteratively. More space efficient.
+
+Key Concepts:
+- Optimal substructure: Optimal solution contains optimal solutions to subproblems.
+- Overlapping subproblems: Same subproblems solved multiple times.
+- State definition: Define what dp[i] or dp[i][j] represents clearly.
+- Transition: How to compute dp[i] from previous states.
+
+Classic DP Problems:
+- 0/1 Knapsack: dp[i][w] = max value using first i items with capacity w. O(n*W).
+- Unbounded Knapsack: Items can be used multiple times.
+- Longest Common Subsequence (LCS): dp[i][j] = LCS of first i chars of s1 and j chars of s2. O(n*m).
+- Longest Increasing Subsequence (LIS): dp[i] = LIS ending at index i. O(n^2) or O(n log n).
+- Coin Change: dp[i] = min coins to make amount i. O(n*amount).
+- Edit Distance: dp[i][j] = min operations to convert s1[0..i] to s2[0..j]. O(n*m).
+- Matrix Chain Multiplication: Optimal parenthesization.
+- Fibonacci: dp[i] = dp[i-1] + dp[i-2]. Classic overlapping subproblem.
+
+DP on Strings: Palindrome problems, pattern matching.
+DP on Trees: Tree DP, rerooting technique.
+DP on Grids: Unique paths, minimum path sum.
+
+=== GREEDY ALGORITHMS ===
+Definition: Make the locally optimal choice at each step hoping to find a global optimum. Works when greedy choice property and optimal substructure hold.
+
+Key Concepts:
+- Greedy choice property: A global optimum can be reached by making locally optimal choices.
+- Proof technique: Exchange argument — show that swapping any greedy choice for another doesn't improve the solution.
+
+Classic Greedy Problems:
+- Activity Selection: Pick maximum non-overlapping activities. Sort by end time.
+- Fractional Knapsack: Take items by value/weight ratio. O(n log n).
+- Huffman Encoding: Optimal prefix codes. Use min-heap. O(n log n).
+- Job Scheduling: Maximize profit. Sort by deadline.
+- Minimum Spanning Tree: Prim's and Kruskal's are greedy.
+- Dijkstra's Algorithm: Greedy shortest path.
+- Gas Station: Find starting point to complete circular route.
+- Jump Game: Can you reach the last index? Track maximum reachable index.
+
+=== BACKTRACKING ===
+Definition: Explore all possible solutions by building candidates incrementally and abandoning (backtracking) a candidate as soon as it is determined it cannot lead to a valid solution.
+
+Template:
+```
+def backtrack(path, choices):
+    if goal_reached(path):
+        result.append(path[:])
+        return
+    for choice in choices:
+        if is_valid(choice):
+            path.append(choice)         # make choice
+            backtrack(path, next_choices)
+            path.pop()                  # undo choice (backtrack)
+```
+
+Key Concepts:
+- State space tree: Visualize backtracking as traversal of a tree.
+- Pruning: Skip branches that cannot lead to valid solutions. Crucial for efficiency.
+- Constraint propagation: Reduce choices based on current state.
+
+Classic Backtracking Problems:
+- Subsets: Generate all subsets. Include/exclude each element.
+- Permutations: Generate all permutations. Use swap or used[] array.
+- Combinations: Generate all combinations of k elements.
+- N-Queens: Place N queens on NxN board. Check row, col, diagonal conflicts.
+- Sudoku Solver: Fill board satisfying row, col, box constraints.
+- Word Search: Find word in grid. DFS with visited marking.
+- Palindrome Partitioning: Partition string into palindromes.
+- Letter Combinations Phone: Map digits to letters, generate all combinations.
+
+Time Complexity: Often O(b^d) where b is branching factor and d is depth. Pruning reduces this significantly.
+
+=== BIG O NOTATION ===
+Definition: Describes the upper bound of time or space complexity as input size n grows.
+
+Common complexities (best to worst):
+- O(1): Constant. Array access, hash map get.
+- O(log n): Logarithmic. Binary search, BST operations.
+- O(n): Linear. Linear search, single loop.
+- O(n log n): Linearithmic. Merge sort, heap sort, quick sort average.
+- O(n^2): Quadratic. Bubble sort, nested loops.
+- O(n^3): Cubic. Matrix multiplication naive, Floyd-Warshall.
+- O(2^n): Exponential. Recursive fibonacci, subsets.
+- O(n!): Factorial. Permutations, brute force TSP.
+
+Space Complexity:
+- Auxiliary space: Extra space used by algorithm (not input).
+- In-place: O(1) auxiliary space. Example: quicksort.
+- Recursive calls use stack space O(depth).
+
+=== COMMON DSA PATTERNS ===
+
+1. Two Pointers: Sorted arrays, pairs, palindromes.
+2. Sliding Window: Subarrays/substrings with constraint.
+3. Fast and Slow Pointers: Linked list cycle, middle element.
+4. Merge Intervals: Overlapping intervals, scheduling.
+5. Cyclic Sort: Find missing/duplicate in range [1,n].
+6. In-place Reversal of Linked List: Reverse groups of nodes.
+7. Tree BFS: Level order, level averages, zigzag traversal.
+8. Tree DFS: Path sum, height, validate BST.
+9. Two Heaps: Median of data stream, scheduling.
+10. Subsets: Power set, combinations with/without duplicates.
+11. Modified Binary Search: Rotated arrays, bitonic arrays.
+12. Top K Elements: Frequent elements, closest points.
+13. K-way Merge: Merge K sorted arrays/lists.
+14. DP: Optimization, counting, feasibility problems.
+15. Topological Sort: Task scheduling, course prerequisites.
